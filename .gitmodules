@@ -1,0 +1,6 @@
+[submodule "src/enhanced_rmpd_planners"]
+	path = src/enhanced_rmpd_planners
+	url = https://github.com/JD-C-hub/enhanced_rmpd_planners.git
+[submodule "src/multidim_rrt_planner"]
+	path = src/multidim_rrt_planner
+	url = https://github.com/JD-C-hub/multidim_rrt_planner.git

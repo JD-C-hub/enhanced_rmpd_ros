@@ -1,0 +1,54 @@
+/rmpd/rmpd_planner:
+  ros__parameters:
+    algorithm: "rmpd"
+    K: 0.25
+    max_recursion_depth: 100
+    max_samples: 1000
+    sample_color: [0.0, 0.0, 1.0]
+    listen_globally: True
+    get_transforms: False
+
+/enhanced_rmpd/rmpd_planner:
+  ros__parameters:
+    algorithm: "enhanced_rmpd"
+    K: 0.25
+    max_recursion_depth: 100
+    max_samples: 1000
+    sample_color: [1.0, 0.63, 0.28]
+    listen_globally: True
+    get_transforms: False
+
+/enhanced_rmpd_2/rmpd_planner:
+  ros__parameters:
+    algorithm: "enhanced_rmpd_2"
+    K: 0.25
+    max_recursion_depth: 100
+    max_samples: 1000
+    sample_color: [1.0, 0.0, 0.0]
+    listen_globally: True
+    get_transforms: False
+
+/enhanced_rmpd_3/rmpd_planner:
+  ros__parameters:
+    algorithm: "enhanced_rmpd_3"
+    K: 0.25
+    max_recursion_depth: 100
+    max_samples: 1000
+    sample_color: [0.0, 1.0, 1.0]
+    listen_globally: True
+    get_transforms: False
+
+/a_star/a_star:
+  ros__parameters:
+    get_transforms: False
+    listen_globally: True
+    
+/rrt/rrt_2d_node:
+  ros__parameters:
+    map_sub_mode: true
+    obstacle_sub_mode: false
+    step_size: 0.2
+    node_limit: 5000
+    goal_tolerance: 0.2
+    wall_confidence: 50
+  

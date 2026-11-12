@@ -1,0 +1,15 @@
+# Test for the simple map
+/test_manager:
+  ros__parameters:
+    iterations: 100
+    test_name: "simple"
+    planners:
+      - "rmpd"
+      - "enhanced_rmpd"
+      - "enhanced_rmpd_2"
+      - "enhanced_rmpd_3"
+      - "a_star"
+      # - "rrt"
+    start_position: [0.0, 0.0]
+    goal_position: [10.0, 0.0]
+    results_directory: "./results/simple/"
