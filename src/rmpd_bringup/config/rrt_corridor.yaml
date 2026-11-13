@@ -1,0 +1,18 @@
+/rrt_corridor/rrt_2d_node:
+  ros__parameters:
+    map_sub_mode: true
+    obstacle_sub_mode: false
+    step_size: 0.2
+    node_limit: 5000
+    goal_tolerance: 0.2
+    wall_confidence: 50
+
+/rrt_corridor/test_manager:
+  ros__parameters:
+    iterations: 100
+    test_name: "rrt_corridor"
+    planners:
+      - "rrt_corridor"
+    start_position: [0.0, 0.0]
+    goal_position: [20.0, 0.0]
+    results_directory: "./results/corridor/"
