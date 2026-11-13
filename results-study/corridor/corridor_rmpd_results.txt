@@ -1,0 +1,8 @@
+--- rmpd ---
+Total Iterations: 100
+Avg. Time: 0.007217648939977153
+Std. Dev. Time: 0.001946957253162264
+Avg. Checks: 775.35
+Std. Dev. Checks: 170.47066463177762
+Avg. Length: 199.9999970197678
+Success Rate: 1.0

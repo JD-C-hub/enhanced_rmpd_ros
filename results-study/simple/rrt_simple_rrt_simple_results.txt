@@ -1,0 +1,8 @@
+--- rrt_simple ---
+Total Iterations: 100
+Avg. Time: 109.76680822448004
+Std. Dev. Time: 170.47496558840453
+Avg. Checks: 15013.79
+Std. Dev. Checks: 14379.195216210817
+Avg. Length: 326.9017329707383
+Success Rate: 1.0

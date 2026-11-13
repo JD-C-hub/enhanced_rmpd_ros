@@ -1,0 +1,8 @@
+--- a_star ---
+Total Iterations: 100
+Avg. Time: 0.06852641243997823
+Std. Dev. Time: 0.0020964795563797383
+Avg. Checks: 11292.0
+Std. Dev. Checks: 0.0
+Avg. Length: 219.0
+Success Rate: 1.0
