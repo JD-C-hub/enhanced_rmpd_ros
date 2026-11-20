@@ -1,8 +1,8 @@
 --- enhanced_rmpd_2 ---
 Total Iterations: 100
-Avg. Time: 0.022106119919228166
-Std. Dev. Time: 0.010910248604956813
-Avg. Checks: 2398.868686868687
-Std. Dev. Checks: 1180.6429394332688
-Avg. Length: 157.18316208265935
-Success Rate: 0.99
+Avg. Time: 0.022431406806102745
+Std. Dev. Time: 0.01175537328565361
+Avg. Checks: 2304.1428571428573
+Std. Dev. Checks: 1202.7634507114635
+Avg. Length: 653.3592591981177
+Success Rate: 0.98

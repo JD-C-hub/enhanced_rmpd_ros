@@ -9,9 +9,6 @@ from geometry_msgs.msg import PoseStamped, Pose, PoseWithCovarianceStamped
 from visualization_msgs.msg import Marker, MarkerArray
 from tf2_ros import Buffer, TransformListener, LookupException
 
-# Custom
-from rmpd_msgs.msg import PlannerResult
-
 ### Python ###
 import time
 
@@ -21,6 +18,7 @@ from numpy.typing import ArrayLike
 
 # Custom
 from enhanced_rmpd_planners import RMPDPlanner
+from rmpd_msgs.msg import PlannerResult
 
 
 class RMPDPlannerNode(Node, RMPDPlanner):
@@ -35,7 +33,7 @@ class RMPDPlannerNode(Node, RMPDPlanner):
         self.declare_parameter("max_samples", 1000)
         self.declare_parameter("sample_color", [0.0, 0.0, 0.0])
         self.declare_parameter("listen_globally", True)
-        self.declare_parameter("get_transforms", True)
+        self.declare_parameter("get_transforms", False)
 
         # Handle parameters
         self.algorithm_string = self.get_parameter("algorithm").value
@@ -217,7 +215,7 @@ class RMPDPlannerNode(Node, RMPDPlanner):
             dist = np.linalg.norm(point_1 - point_2)
             cumulative_distance += dist
 
-        return dist
+        return cumulative_distance
 
     def pose_to_point(self, pose: Pose):
         y = (pose.position.y - self.map_.info.origin.position.y) / self.map_.info.resolution
