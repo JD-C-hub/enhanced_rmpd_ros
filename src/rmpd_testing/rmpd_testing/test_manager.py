@@ -4,6 +4,7 @@ from std_msgs.msg import String
 from geometry_msgs.msg import Pose, PoseStamped, PoseWithCovarianceStamped
 
 import os
+import csv
 import time
 import numpy as np
 
@@ -19,7 +20,9 @@ class ManagedPlanner:
         self.checks: list[int] = []
         self.lengths: list[float] = []
         self.successes: list[bool] = []
+        self.results = {}
         self.result_string = ""
+        self.finished = False
 
     def store_result(self, result: PlannerResult):
         self.iterations += 1
@@ -31,21 +34,23 @@ class ManagedPlanner:
             self.lengths.append(result.path_length)
 
     def crunch_results(self):
-        average_time = np.average(self.times)
-        std_dev_time = np.std(self.times)
-        average_checks = np.average(self.checks)
-        std_dev_checks = np.std(self.checks)
-        average_lengths = np.average(self.lengths)
-        average_successes = np.average(self.successes)
+        self.results["name"] = self.name
+        self.results["iterations"] = self.iterations
+        self.results["average_time"] = np.average(self.times)
+        self.results["std_dev_time"] = np.std(self.times)
+        self.results["average_checks"] = np.average(self.checks)
+        self.results["std_dev_checks"] = np.std(self.checks)
+        self.results["average_length"] = np.average(self.lengths)
+        self.results["average_successes"] = np.average(self.successes)
 
         self.result_string = f"--- {self.name} ---\n"\
                              f"Total Iterations: {self.iterations}\n"\
-                             f"Avg. Time: {average_time}\n"\
-                             f"Std. Dev. Time: {std_dev_time}\n"\
-                             f"Avg. Checks: {average_checks}\n"\
-                             f"Std. Dev. Checks: {std_dev_checks}\n"\
-                             f"Avg. Length: {average_lengths}\n"\
-                             f"Success Rate: {average_successes}"
+                             f"Avg. Time: {self.results['average_time']}\n"\
+                             f"Std. Dev. Time: {self.results['std_dev_time']}\n"\
+                             f"Avg. Checks: {self.results['average_checks']}\n"\
+                             f"Std. Dev. Checks: {self.results['std_dev_checks']}\n"\
+                             f"Avg. Length: {self.results['average_length']}\n"\
+                             f"Success Rate: {self.results['average_successes']}"
 
         return self.result_string
 
@@ -83,6 +88,10 @@ class TestManager(Node):
         self.declare_parameter("start_position", [0.0, 0.0])
         self.declare_parameter("goal_position", [10.0, 0.0])
         self.declare_parameter("results_directory", os.getcwd())    # Default location for results is the working directory.
+
+        ### Member Variables ###
+        # Statistics
+        self.results = {}
 
         # Handle parameters
         planner_names = self.get_parameter("planners").value
@@ -156,6 +165,41 @@ class TestManager(Node):
                 f.write(result_string)
 
             self.get_logger().info(f"Planner finished: {result.name} Results:\n{result_string}")
+            planner_object.finished = True
+
+            # If all planners have finished, compile results.
+            for planner_name in self.planners:
+                if not self.planners[planner_name].finished:
+                    return
+            self.compile_all_results()
+
+
+    def compile_all_results(self):
+        field_names = []
+        data = []
+
+        for planner_name in self.planners:
+            # If we have not populated `field_names`, do it with the
+            # results from the first planner.
+            if not field_names:
+                for key in self.planners[planner_name].results:
+                    field_names.append(key)
+
+            # Add the resuls of the current planner to our list.
+            # Each entry will be written as a row in the CSV file.
+            data.append(self.planners[planner_name].results)
+
+        # Write the CSV file.
+        filename = "compiled.csv"
+        if self.test_name != "":
+            filename = f"{self.test_name}_{filename}"
+
+        compiled_results_file = os.path.join(self.results_directory, filename)
+
+        with open(compiled_results_file, 'w') as f:
+            writer = csv.DictWriter(f, fieldnames=field_names)
+            writer.writeheader()
+            writer.writerows(data)
 
 
 def main():
