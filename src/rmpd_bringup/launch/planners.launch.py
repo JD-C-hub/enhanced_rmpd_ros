@@ -136,6 +136,15 @@ def generate_launch_description():
         output="screen"
     )
 
+    enhanced_planner_4 = Node(
+        package="rmpd_testing",
+        executable="rmpd",
+        name="rmpd_planner",
+        namespace="enhanced_rmpd_4",
+        parameters=[planner_params],
+        output="screen"
+    )
+
     ### LAUNCH! ###
     return LaunchDescription([
         test_name_arg,
@@ -149,5 +158,6 @@ def generate_launch_description():
         rmpd_planner,
         enhanced_planner,
         enhanced_planner_2,
-        enhanced_planner_3
+        enhanced_planner_3,
+        enhanced_planner_4
     ])

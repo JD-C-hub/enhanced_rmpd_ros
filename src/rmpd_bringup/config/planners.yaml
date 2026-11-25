@@ -38,6 +38,16 @@
     listen_globally: True
     get_transforms: False
 
+/enhanced_rmpd_4/rmpd_planner:
+  ros__parameters:
+    algorithm: "enhanced_rmpd_4"
+    K: 0.25
+    max_recursion_depth: 100
+    max_samples: 1000
+    sample_color: [0.75, 0.38, 0.8]
+    listen_globally: True
+    get_transforms: False
+
 /a_star/a_star:
   ros__parameters:
     get_transforms: False

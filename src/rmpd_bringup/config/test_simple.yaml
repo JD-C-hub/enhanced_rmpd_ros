@@ -8,6 +8,7 @@
       - "enhanced_rmpd"
       - "enhanced_rmpd_2"
       - "enhanced_rmpd_3"
+      - "enhanced_rmpd_4"
       - "a_star"
       # - "rrt"
     start_position: [0.0, 0.0]
