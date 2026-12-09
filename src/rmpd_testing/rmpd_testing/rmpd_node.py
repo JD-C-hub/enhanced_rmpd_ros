@@ -16,7 +16,7 @@ import time
 import numpy as np
 from numpy.typing import ArrayLike
 
-# Custom
+### Custom ###
 from enhanced_rmpd_planners import RMPDPlanner
 from rmpd_msgs.msg import PlannerResult
 

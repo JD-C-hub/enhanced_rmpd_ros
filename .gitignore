@@ -1,4 +1,8 @@
+# ROS
 results/
 build/
 install/
 log/
+
+# Python
+**/__pycache__/

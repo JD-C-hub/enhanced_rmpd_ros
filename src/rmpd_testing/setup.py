@@ -26,7 +26,8 @@ setup(
         'console_scripts': [
             'rmpd = rmpd_testing.rmpd_node:main',
             'marker_manager = rmpd_testing.marker_manager:main',
-            'test_manager = rmpd_testing.test_manager:main'
+            'test_manager = rmpd_testing.test_manager:main',
+            'osm_occupancy_grid = rmpd_testing.osm_occupancy_grid:main'
         ],
     },
 )
