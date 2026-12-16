@@ -16,7 +16,7 @@ setup(
     maintainer='Joshua Deckman',
     maintainer_email='jzdeckman@cpp.edu',
     description='Implementation of RMPD and extensions in ROS 2',
-    license='Apache 2.0',
+    license='MIT',
     extras_require={
         'test': [
             'pytest',

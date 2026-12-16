@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Implementation of RMPD and extensions in ROS 2</description>
   <maintainer email="jzdeckman@cpp.edu">Joshua Deckman</maintainer>
-  <license>Apache 2.0</license>
+  <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>enhanced_rmpd_planners</depend>
