@@ -1,8 +1,0 @@
---- rrt_corridor ---
-Total Iterations: 100
-Avg. Time: 372.8554983364338
-Std. Dev. Time: 374.0481613221013
-Avg. Checks: 35159.7
-Std. Dev. Checks: 26628.151905851657
-Avg. Length: 511.13821101538997
-Success Rate: 0.9

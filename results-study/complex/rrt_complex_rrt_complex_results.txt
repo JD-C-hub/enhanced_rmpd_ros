@@ -1,8 +1,0 @@
---- rrt_complex ---
-Total Iterations: 100
-Avg. Time: 321.3998285160227
-Std. Dev. Time: 303.6662395394949
-Avg. Checks: 28273.16091954023
-Std. Dev. Checks: 20070.535213197974
-Avg. Length: 717.2766498651973
-Success Rate: 0.87
