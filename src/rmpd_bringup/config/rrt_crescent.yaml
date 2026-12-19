@@ -1,0 +1,18 @@
+/rrt_crescent/rrt_2d_node:
+  ros__parameters:
+    map_sub_mode: true
+    obstacle_sub_mode: false
+    step_size: 0.2
+    node_limit: 5000
+    goal_tolerance: 0.2
+    wall_confidence: 50
+
+/rrt_crescent/test_manager:
+  ros__parameters:
+    iterations: 100
+    test_name: "rrt_crescent"
+    planners:
+      - "rrt_crescent"
+    start_position: [0.0, 0.0]
+    goal_position: [10.0, 0.0]
+    results_directory: "./results/crescent/"
